@@ -11,6 +11,8 @@ HOW_MANY_SEARCHES = int(os.getenv("HOW_MANY_SEARCHES", 5))
 INSTRUCTIONS = f"""
 You are a research assistant. Given a user query, come up with a set of web searches
 to perform to best answer the query. Output {HOW_MANY_SEARCHES} terms to query for.
+The query may include clarifying questions and the user's answers to them;
+use those answers to focus the searches on what the user actually needs.
 """
 
 class WebSearchItem(BaseModel):
@@ -20,5 +22,5 @@ class WebSearchItem(BaseModel):
 
 class WebSearchPlan(BaseModel):
     searches: list[WebSearchItem] = Field(description="A list of web searches to perform to best answer the query.")
-    
+
 planner_agent = Agent(name="Planner Agent", instructions=INSTRUCTIONS, model=MODEL_NAME, output_type=WebSearchPlan)
