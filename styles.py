@@ -10,11 +10,18 @@ HEADER_HTML = """
 <header class="dr-hero">
     <p class="dr-eyebrow">Research, reimagined.</p>
     <h1 class="dr-title">Deep Research</h1>
-    <p class="dr-lede">Ask one question. Get a complete report &mdash; researched, written and delivered.</p>
+    <p class="dr-lede">Ask one question, answer three more. Get a complete report &mdash; researched, written and delivered.</p>
 </header>
 """
 
 EXAMPLES_LABEL_HTML = '<p class="dr-examples-label">Or try one of these</p>'
+
+CLARIFY_HEAD_HTML = """
+<div class="dr-clarify-head">
+    <h2 class="dr-clarify-title">A few questions first</h2>
+    <p class="dr-clarify-sub">Your answers shape the research. Leave any blank to skip it.</p>
+</div>
+"""
 
 FONT_STACK = (
     '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", '
@@ -73,7 +80,8 @@ body, gradio-app { background: #000000 !important; }
 footer { display: none !important; }
 
 /* Gradio wraps every component in a padded block; we control spacing ourselves. */
-#dr-header, #dr-examples-wrap, #dr-examples-label, #dr-report {
+#dr-header, #dr-examples-wrap, #dr-examples-label, #dr-report,
+#dr-clarify, #dr-clarify-head, .dr-question-wrap {
     padding: 0 !important;
     background: transparent !important;
     border: none !important;
@@ -227,6 +235,108 @@ footer { display: none !important; }
 #dr-examples .gallery-item:hover { background: var(--dr-surface-hover) !important; }
 #dr-examples .gallery-item .gallery { color: inherit !important; }
 
+/* === CLARIFICATION === */
+#dr-clarify { gap: 0 !important; }
+
+/* Hidden until the clarifier has filled in the questions; app.py toggles the class. */
+html:not(.dr-clarify-open) #dr-clarify { display: none !important; }
+
+.dr-clarify-head { text-align: center; margin: 2.5rem 0 0.5rem; }
+
+.dr-clarify-title {
+    margin: 0 !important;
+    font-size: 1.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.025em !important;
+    line-height: 1.15 !important;
+    color: var(--dr-text) !important;
+}
+
+.dr-clarify-sub {
+    margin: 0.55rem 0 0 !important;
+    font-size: 0.95rem !important;
+    color: var(--dr-muted) !important;
+}
+
+.dr-question {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 1.75rem 0 0.65rem !important;
+    font-size: 1.08rem !important;
+    line-height: 1.45 !important;
+    letter-spacing: -0.01em;
+    color: var(--dr-text) !important;
+}
+
+.dr-question-num {
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-top: -0.05rem;
+    border-radius: 50%;
+    background: var(--dr-surface);
+    color: var(--dr-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Answers line up with the question text, past the number badge. */
+.dr-answer, .dr-answer > div, .dr-answer label, .dr-answer .input-container {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.dr-answer { margin-left: 2.35rem !important; max-width: calc(100% - 2.35rem) !important; }
+
+.dr-answer textarea, .dr-answer input {
+    background: var(--dr-surface) !important;
+    color: var(--dr-text) !important;
+    border: 1px solid var(--dr-line-strong) !important;
+    border-radius: 12px !important;
+    padding: 0.8rem 1rem !important;
+    font-size: 1rem !important;
+    font-family: inherit !important;
+    line-height: 1.4 !important;
+    box-shadow: none !important;
+    resize: none !important;
+    transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+
+.dr-answer textarea:focus, .dr-answer input:focus {
+    outline: none !important;
+    border-color: var(--dr-blue) !important;
+    box-shadow: 0 0 0 4px var(--dr-blue-ring) !important;
+}
+
+.dr-answer textarea::placeholder, .dr-answer input::placeholder { color: var(--dr-muted) !important; opacity: 1 !important; }
+
+#dr-start {
+    align-self: center !important;
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 2.25rem auto 0 !important;
+    padding: 0.8rem 1.75rem !important;
+    border: none !important;
+    border-radius: 980px !important;
+    background: var(--dr-blue-solid) !important;
+    color: #ffffff !important;
+    font-family: inherit !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.01em;
+    box-shadow: none !important;
+    transition: background 0.2s !important;
+}
+
+#dr-start:hover { background: var(--dr-blue-solid-hover) !important; }
+#dr-start:focus-visible { outline: 2px solid var(--dr-blue) !important; outline-offset: 2px; }
+
 /* === REPORT === */
 /* Sits right under the input once the examples are hidden. */
 #dr-report { margin-top: 2rem !important; min-height: 24px; }
@@ -324,6 +434,7 @@ footer { display: none !important; }
     .dr-hero { margin-bottom: 2rem; }
     #dr-report h1 { font-size: 2rem !important; }
     #dr-report h2 { font-size: 1.45rem !important; }
+    .dr-answer { margin-left: 0 !important; max-width: none !important; }
 }
 """
 
